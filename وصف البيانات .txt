@@ -1,0 +1,138 @@
+Brazilian E-Commerce Public Dataset by Olist (Raw & Cleaned)
+
+📝 Dataset Overview
+This dataset contains anonymized records of approximately 100,000 orders placed through Olist, a Brazilian e-commerce platform, between 2016 and 2018. The data is divided into nine related CSV files covering orders, customers, products, sellers, payments, reviews, order items, geographic locations, and product category translations.
+
+It is ideal for practicing:
+
+Data cleaning and validation
+Exploratory Data Analysis (EDA)
+E-commerce and sales analytics
+Customer behavior analysis
+Data modeling and relationships between tables
+Dashboard creation using Python or Power BI
+
+📁 Columns in the Dataset
+Column Name ----- Description
+
+1. Orders (olist_orders_dataset.csv)
+order_id -------- Unique identifier of the order
+customer_id -------- Customer identifier associated with the order
+order_status -------- Current status of the order
+order_purchase_timestamp -------- Date and time the order was placed
+order_approved_at -------- Date and time payment was approved
+order_delivered_carrier_date -------- Date and time the order was handed to the shipping carrier
+order_delivered_customer_date -------- Actual delivery date and time
+order_estimated_delivery_date -------- Estimated delivery date
+
+2. Customers (olist_customers_dataset.csv)
+customer_id -------- Customer identifier associated with an order
+customer_unique_id -------- Identifier used to recognize repeat customers
+customer_zip_code_prefix -------- First five digits of the customer's postal code
+customer_city -------- Customer's city
+customer_state -------- Customer's state
+
+3. Order Items (olist_order_items_dataset.csv)
+order_id -------- Identifier of the associated order
+order_item_id -------- Sequential item number within the order
+product_id -------- Identifier of the purchased product
+seller_id -------- Identifier of the seller
+shipping_limit_date -------- Deadline for the seller to hand the item to the carrier
+price -------- Item price in Brazilian reais (BRL)
+freight_value -------- Freight charge for the item in BRL
+
+4. Products (olist_products_dataset.csv)
+product_id -------- Unique product identifier
+product_category_name -------- Product category in Portuguese
+product_name_lenght -------- Length of the product name
+product_description_lenght -------- Length of the product description
+product_photos_qty -------- Number of product photos
+product_weight_g -------- Product weight in grams
+product_length_cm -------- Product length in centimeters
+product_height_cm -------- Product height in centimeters
+product_width_cm -------- Product width in centimeters
+
+5. Order Payments (olist_order_payments_dataset.csv)
+order_id -------- Identifier of the associated order
+payment_sequential -------- Sequential payment number within the order
+payment_type -------- Payment method
+payment_installments -------- Number of installments
+payment_value -------- Payment amount in BRL
+
+6. Order Reviews (olist_order_reviews_dataset.csv)
+review_id -------- Review identifier
+order_id -------- Identifier of the reviewed order
+review_score -------- Customer rating from 1 to 5
+review_comment_title -------- Optional review title
+review_comment_message -------- Optional review text
+review_creation_date -------- Date the review survey was created
+review_answer_timestamp -------- Date and time the customer answered the survey
+
+7. Sellers (olist_sellers_dataset.csv)
+seller_id -------- Unique seller identifier
+seller_zip_code_prefix -------- First five digits of the seller's postal code
+seller_city -------- Seller's city
+seller_state -------- Seller's state
+
+8. Geolocation (olist_geolocation_dataset.csv)
+geolocation_zip_code_prefix -------- First five digits of the postal code
+geolocation_lat -------- Latitude
+geolocation_lng -------- Longitude
+geolocation_city -------- City name
+geolocation_state -------- State abbreviation
+
+9. Product Category Translation (product_category_name_translation.csv)
+product_category_name -------- Product category in Portuguese
+product_category_name_english -------- English translation of the category
+
+⚠️ Data Quality Issues
+The original dataset contains several issues that require checking before analysis:
+
+Duplicate rows in the geolocation table (261,831 rows)
+Missing order approval, shipping, and delivery dates
+166 shipping dates earlier than the purchase date
+23 delivery dates that fail the chronological validation rules
+8 orders marked as delivered without an actual delivery date
+610 products with missing category names
+Missing product measurements and optional review comments
+Some product categories without an English translation
+Postal codes that may lose leading zeros if imported as numbers
+
+🧹 Data Cleaning
+The Python notebook includes the following operations:
+
+Convert timestamp columns to date and time using their original format.
+Keep postal codes and identifiers as text.
+Remove only fully duplicated geolocation rows.
+Replace missing product categories with the label "unknown".
+Add shipping_date_quality and delivery_date_quality to identify missing or inconsistent dates without changing the original timestamps.
+Keep optional missing comments and unknown numerical measurements rather than inventing values.
+Check selected primary and composite keys and six relationships between tables.
+
+Cleaning results:
+Original rows across all nine tables: 1,550,922
+Cleaned rows across all nine tables: 1,289,091
+Exact duplicate rows removed: 261,831
+Exact duplicate rows remaining: 0
+Unmatched references in the six relationships checked: 0
+
+Missing or questionable source values are retained where a reliable correction is unavailable. The Power_Query folder contains M scripts for applying equivalent transformations; these scripts have not been tested in Power BI Desktop.
+
+🎯 Use Cases
+Data cleaning exercises in Python (Pandas)
+Business intelligence and e-commerce reporting
+Sales and product performance analysis
+Customer satisfaction and repeat purchase analysis
+Shipping and delivery performance analysis
+Building dashboards in Power BI
+
+💡 Sample Analysis Ideas
+Track monthly sales and order volume.
+Identify the best-selling product categories.
+Compare payment methods and installment patterns.
+Measure delivery times using valid timestamps.
+Study the relationship between delivery performance and review scores.
+Compare order activity across Brazilian states.
+
+🔖 Tags
+E-Commerce · Sales Analytics · Data Cleaning · Pandas · Power BI · Business Intelligence · Customer Analytics
